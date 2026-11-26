@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+</head>
+<body>
+<h1>Book Store</h1>
+
+<div>
+    Logged in as <b sec:authentication="name"></b>
+    <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Logout</button>
+    </form>
+</div>
+
+<div sec:authorize="hasRole('CUSTOMER')">
+    <a th:href="@{/cart}">Cart</a> |
+    <a th:href="@{/orders/my}">My orders</a>
+</div>
+
+<div sec:authorize="hasRole('EMPLOYEE')">
+    <a th:href="@{/books/new}">+ Add book</a> |
+    <a th:href="@{/clients}">Clients</a> |
+    <a th:href="@{/orders/pending}">Pending orders</a> |
+    <a th:href="@{/orders/confirmed}">My confirmed orders</a>
+</div>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Name</th><th>Author</th><th>Genre</th><th>Age group</th><th>Price</th>
+        <th sec:authorize="hasRole('EMPLOYEE')">Actions</th>
+        <th sec:authorize="hasRole('CUSTOMER')">Cart</th>
+    </tr>
+    <tr th:each="book : ${books}">
+        <td><a th:href="@{/books/{name}(name=${book.name})}" th:text="${book.name}">Name</a></td>
+        <td th:text="${book.author}">Author</td>
+        <td th:text="${book.genre}">Genre</td>
+        <td th:text="${book.ageGroup}">Age</td>
+        <td th:text="${book.price}">0</td>
+
+        <td sec:authorize="hasRole('EMPLOYEE')">
+            <a th:href="@{/books/{name}/edit(name=${book.name})}">Edit</a>
+            <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+
+        <td sec:authorize="hasRole('CUSTOMER')">
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="bookName" th:value="${book.name}">
+                <input type="number" name="quantity" value="1" min="1" style="width:50px">
+                <button type="submit">Add</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

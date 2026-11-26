@@ -1,5 +1,58 @@
 package com.epam.rd.autocode.spring.project.controller;
 
+import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
+import com.epam.rd.autocode.spring.project.model.Employee;
+import com.epam.rd.autocode.spring.project.service.EmployeeService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequiredArgsConstructor
+@RequestMapping("/employees")
 public class EmployeeController {
-    // TODO Place your code here
+
+    private final EmployeeService employeeService;
+
+    @GetMapping
+    public String list(Model model) {
+        model.addAttribute("employees", employeeService.getAllEmployees());
+        return "employees";
+    }
+
+    @GetMapping("/new")
+    public String newForm(Model model){
+        model.addAttribute("employee", new EmployeeDTO());
+        model.addAttribute("formAction", "/employees/new");
+        return "employee-form";
+    }
+
+    @PostMapping("/new")
+    public String create(@ModelAttribute("employee") EmployeeDTO employee) {
+        employeeService.addEmployee(employee);
+        return "redirect:/employees";
+    }
+
+    @GetMapping("/edit")
+    public String editForm(@RequestParam String email, Model model) {
+        EmployeeDTO employee = employeeService.getEmployeeByEmail(email);
+        employee.setPassword(null);
+        model.addAttribute("employee", employee);
+        model.addAttribute("formAction", "/employees/edit?oldEmail=" + email);
+        return "employee-form";
+    }
+
+    @PostMapping("/edit")
+    public String update(@RequestParam("oldEmail") String oldEmail,
+                         @ModelAttribute("employee") EmployeeDTO employee) {
+        employeeService.updateEmployeeByEmail(oldEmail, employee);
+        return "redirect:/employees";
+    }
+
+    @PostMapping("/delete")
+    public String delete(@RequestParam String email) {
+        employeeService.deleteEmployeeByEmail(email);
+        return "redirect:/enployees";
+    }
 }

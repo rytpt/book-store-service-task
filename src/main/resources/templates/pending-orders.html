@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Pending orders</title></head>
+<body>
+<h1>Orders waiting for confirmation</h1>
+
+<p th:if="${#lists.isEmpty(views)}">No pending orders.</p>
+
+<table border="1" cellpadding="6" th:unless="${#lists.isEmpty(views)}">
+    <tr><th>ID</th><th>Date</th><th>Client</th><th>Books</th><th>Total</th><th>Confirm</th></tr>
+    <tr th:each="v : ${views}">
+        <td th:text="${v.id}"></td>
+        <td th:text="${#temporals.format(v.order.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
+        <td th:text="${v.order.clientEmail}"></td>
+        <td>
+            <div th:each="b : ${v.order.bookItems}" th:text="${b.bookName} + ' × ' + ${b.quantity}"></div>
+        </td>
+        <td th:text="${v.order.price}"></td>
+        <td>
+            <form th:action="@{/orders/{id}/confirm(id=${v.id})}" method="post">
+                <button type="submit">Confirm</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<a th:href="@{/books}">← Books</a>
+</body>
+</html>

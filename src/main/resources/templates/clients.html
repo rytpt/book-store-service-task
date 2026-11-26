@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Clients</title></head>
+<body>
+<h1>Clients</h1>
+<a th:href="@{/clients/new}">+ Add client</a>
+<table border="1" cellpadding="6">
+    <tr><th>Email</th><th>Name</th><th>Balance</th><th>Actions</th></tr>
+    <tr th:each="c : ${clients}">
+        <td th:text="${c.email}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.balance}"></td>
+        <td>
+            <a th:href="@{/clients/edit(email=${c.email})}">Edit</a>
+            <form th:action="@{/cart/checkout}" method="post">
+                <button type="submit">Place order</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

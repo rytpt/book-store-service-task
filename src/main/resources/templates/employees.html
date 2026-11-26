@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Employees</title></head>
+<body>
+<h1>Employees</h1>
+<a th:href="@{/employees/new}">+ Add employee</a>
+<table border="1" cellpadding="6">
+    <tr><th>Email</th><th>Name</th><th>Phone</th><th>BirthDate</th><th>Actions</th></tr>
+    <tr th:each="e : ${employees}">
+        <td th:text="${e.email}"></td>
+        <td th:text="${e.name}"></td>
+        <td th:text="${e.phone}"></td>
+        <td th:text="${e.birthDate}"></td>
+        <td>
+            <a th:href="@{/employees/edit(email=${e.email})}">Edit</a>
+            <form th:action="@{/employees/delete(email=${e.email})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

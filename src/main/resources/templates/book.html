@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.name}">Book</title>
+</head>
+<body>
+<h1 th:text="${book.name}">Name</h1>
+<p>Author: <span th:text="${book.author}"></span></p>
+<p>Genre: <span th:text="${book.genre}"></span></p>
+<p>Age group: <span th:text="${book.ageGroup}"></span></p>
+<p>Language: <span th:text="${book.language}"></span></p>
+<p>Pages: <span th:text="${book.pages}"></span></p>
+<p>Published: <span th:text="${book.publicationDate}"></span></p>
+<p>Price: <span th:text="${book.price}"></span></p>
+<p>Characteristics: <span th:text="${book.characteristics}"></span></p>
+<p>Description: <span th:text="${book.description}"></span></p>
+
+<a th:href="@{/books}">← Back to list</a>
+</body>
+</html>

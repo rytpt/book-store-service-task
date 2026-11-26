@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Cart</title></head>
+<body>
+<h1>Cart</h1>
+
+<p th:if="${#lists.isEmpty(rows)}">Your cart is empty.</p>
+
+<div th:unless="${#lists.isEmpty(rows)}">
+    <table border="1" cellpadding="6">
+        <tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.book.name}"></td>
+            <td th:text="${row.book.price}"></td>
+            <td th:text="${row.quantity}"></td>
+            <td th:text="${row.subtotal}"></td>
+            <td>
+                <form th:action="@{/cart/remove}" method="post">
+                    <input type="hidden" name="bookName" th:value="${row.book.name}">
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <p><b>Total: <span th:text="${total}"></span></b></p>
+
+    <form th:action="@{/cart/checkout}" method="post">
+        <button type="submit">Place order</button>
+    </form>
+
+    <form th:action="@{/cart/clear}" method="post">
+        <button type="submit">Clear cart</button>
+    </form>
+</div>
+
+<a th:href="@{/books}">← Continue shopping</a>
+</body>
+</html>

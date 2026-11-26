@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book form</title>
+</head>
+<body>
+<h1>Book</h1>
+
+<form th:action="@{${formAction}}" th:object="${book}" method="post">
+    <p>Name: <input type="text" th:field="*{name}"></p>
+    <p>Author: <input type="text" th:field="*{author}"></p>
+    <p>Genre: <input type="text" th:field="*{genre}"></p>
+
+    <p>Age group:
+        <select th:field="*{ageGroup}">
+            <option th:each="g : ${ageGroups}" th:value="${g}" th:text="${g}"></option>
+        </select>
+    </p>
+
+    <p>Language:
+        <select th:field="*{language}">
+            <option th:each="l : ${languages}" th:value="${l}" th:text="${l}"></option>
+        </select>
+    </p>
+
+    <p>Price: <input type="number" step="0.01" th:field="*{price}"></p>
+    <p>Publication date: <input type="date" th:field="*{publicationDate}"></p>
+    <p>Pages: <input type="number" th:field="*{pages}"></p>
+    <p>Characteristics: <input type="text" th:field="*{characteristics}"></p>
+    <p>Description: <textarea th:field="*{description}"></textarea></p>
+
+    <button type="submit">Save</button>
+    <a th:href="@{/books}">Cancel</a>
+</form>
+</body>
+</html>

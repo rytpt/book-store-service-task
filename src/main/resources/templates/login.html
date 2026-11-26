@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Login</title></head>
+<body>
+<h1>Login</h1>
+<p th:if="${param.error}" style="color:red">Invalid email or password</p>
+<p th:if="${param.logout}">You have been logged out</p>
+
+<form th:action="@{/login}" method="post">
+    <p>Email: <input type="text" name="username"></p>
+    <p>Password: <input type="password" name="password"></p>
+    <button type="submit">Login</button>
+</form>
+</body>
+</html>
