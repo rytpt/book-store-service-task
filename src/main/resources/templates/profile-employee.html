@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title th:text="#{profile.title}">Profile</title>
+    <style>.field-error { border: 2px solid red; } .err { color: red; }</style>
+</head>
+<body>
+<div th:replace="~{fragments :: lang}"></div>
+<h1 th:text="#{profile.title}">My profile</h1>
+<p th:if="${param.saved}" style="color:green" th:text="#{common.saved}">Saved</p>
+
+<p><span th:text="#{field.email}">Email</span>: <b th:text="${email}"></b></p>
+
+<form th:action="@{/profile/employee}" th:object="${form}" method="post">
+    <p><span th:text="#{field.name}">Name</span>: <input type="text" th:field="*{name}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></p>
+
+    <p><span th:text="#{field.phone}">Phone</span>: <input type="text" th:field="*{phone}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span></p>
+
+    <p><span th:text="#{field.birthDate}">Birth date</span>: <input type="date" th:field="*{birthDate}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></span></p>
+
+    <p><span th:text="#{profile.newPassword}">New password</span>: <input type="password" th:field="*{password}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span></p>
+
+    <button type="submit" th:text="#{common.save}">Save</button>
+</form>
+
+<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
+</body>
+</html>

@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Orders</title></head>
+<head><meta charset="UTF-8"><title th:text="#{orders.title}">Orders</title></head>
 <body>
-<h1>Orders</h1>
+<div th:replace="~{fragments :: lang}"></div>
+<h1 th:text="#{orders.title}">Orders</h1>
 <table border="1" cellpadding="6">
-    <tr><th>Date</th><th>Client</th><th>Employee</th><th>Books</th><th>Total</th></tr>
+    <tr>
+        <th th:text="#{orders.date}">Date</th>
+        <th th:text="#{orders.client}">Client</th>
+        <th th:text="#{orders.employee}">Employee</th>
+        <th th:text="#{orders.books}">Books</th>
+        <th th:text="#{orders.total}">Total</th>
+    </tr>
     <tr th:each="o : ${orders}">
         <td th:text="${#temporals.format(o.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
         <td th:text="${o.clientEmail}"></td>
-        <td th:text="${o.employeeEmail} ?: 'not confirmed'"></td>
+        <td th:text="${o.employeeEmail != null} ? ${o.employeeEmail} : #{orders.notConfirmed}"></td>
         <td>
             <div th:each="b : ${o.bookItems}" th:text="${b.bookName} + ' × ' + ${b.quantity}"></div>
         </td>
         <td th:text="${o.price}"></td>
     </tr>
 </table>
-<a th:href="@{/books}">← Books</a>
+<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
 </body>
 </html>

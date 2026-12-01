@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Cart</title></head>
+<head><meta charset="UTF-8"><title th:text="#{cart.title}">Cart</title></head>
 <body>
-<h1>Cart</h1>
+<div th:replace="~{fragments :: lang}"></div>
+<h1 th:text="#{cart.title}">Cart</h1>
 
-<p th:if="${#lists.isEmpty(rows)}">Your cart is empty.</p>
+<p th:if="${#lists.isEmpty(rows)}" th:text="#{cart.empty}">Your cart is empty.</p>
 
 <div th:unless="${#lists.isEmpty(rows)}">
     <table border="1" cellpadding="6">
-        <tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+        <tr>
+            <th th:text="#{cart.book}">Book</th>
+            <th th:text="#{field.price}">Price</th>
+            <th th:text="#{field.quantity}">Quantity</th>
+            <th th:text="#{cart.subtotal}">Subtotal</th>
+            <th></th>
+        </tr>
         <tr th:each="row : ${rows}">
             <td th:text="${row.book.name}"></td>
             <td th:text="${row.book.price}"></td>
@@ -17,23 +24,23 @@
             <td>
                 <form th:action="@{/cart/remove}" method="post">
                     <input type="hidden" name="bookName" th:value="${row.book.name}">
-                    <button type="submit">Remove</button>
+                    <button type="submit" th:text="#{common.remove}">Remove</button>
                 </form>
             </td>
         </tr>
     </table>
 
-    <p><b>Total: <span th:text="${total}"></span></b></p>
+    <p><b><span th:text="#{cart.total}">Total</span>: <span th:text="${total}"></span></b></p>
 
     <form th:action="@{/cart/checkout}" method="post">
-        <button type="submit">Place order</button>
+        <button type="submit" th:text="#{cart.placeOrder}">Place order</button>
     </form>
 
     <form th:action="@{/cart/clear}" method="post">
-        <button type="submit">Clear cart</button>
+        <button type="submit" th:text="#{cart.clear}">Clear cart</button>
     </form>
 </div>
 
-<a th:href="@{/books}">← Continue shopping</a>
+<a th:href="@{/books}" th:text="#{nav.continueShopping}">← Continue shopping</a>
 </body>
 </html>

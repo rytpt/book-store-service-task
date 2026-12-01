@@ -2,9 +2,11 @@ package com.epam.rd.autocode.spring.project.controller;
 
 import com.epam.rd.autocode.spring.project.dto.ClientDTO;
 import com.epam.rd.autocode.spring.project.service.ClientService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -17,6 +19,7 @@ public class ClientController {
     @GetMapping
     public String list(Model model) {
         model.addAttribute("clients", clientService.getAllClients());
+        model.addAttribute("blocked", clientService.getBlockedEmails());
         return "clients";
     }
 
@@ -28,7 +31,15 @@ public class ClientController {
     }
 
     @PostMapping("/new")
-    public String create(@ModelAttribute("client") ClientDTO client) {
+    public String create(@Valid @ModelAttribute("client") ClientDTO client,
+                         BindingResult result, Model model) {
+        if (client.getPassword() == null || client.getPassword().isBlank()) {
+            result.rejectValue("password", "validation.password.required", "Password is required");
+        }
+        if (result.hasErrors()) {
+            model.addAttribute("formAction", "/clients/new");
+            return "client-form";
+        }
         clientService.addClient(client);
         return "redirect:/clients";
     }
@@ -44,7 +55,12 @@ public class ClientController {
 
     @PostMapping("/edit")
     public String update(@RequestParam("oldEmail") String oldEmail,
-                         @ModelAttribute("client") ClientDTO client) {
+                         @Valid @ModelAttribute("client") ClientDTO client,
+                         BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("formAction", "/clients/edit?oldEmail=" + oldEmail);
+            return "client-form";
+        }
         clientService.updateClientByEmail(oldEmail, client);
         return "redirect:/clients";
     }
@@ -52,6 +68,18 @@ public class ClientController {
     @PostMapping("/delete")
     public String delete(@RequestParam String email) {
         clientService.deleteClientByEmail(email);
+        return "redirect:/clients";
+    }
+
+    @PostMapping("/block")
+    public String block(@RequestParam String email) {
+        clientService.blockClient(email);
+        return "redirect:/clients";
+    }
+
+    @PostMapping("/unblock")
+    public String unblock(@RequestParam String email) {
+        clientService.unblockClient(email);
         return "redirect:/clients";
     }
 }

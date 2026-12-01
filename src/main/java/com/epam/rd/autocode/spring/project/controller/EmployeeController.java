@@ -3,9 +3,11 @@ package com.epam.rd.autocode.spring.project.controller;
 import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
 import com.epam.rd.autocode.spring.project.model.Employee;
 import com.epam.rd.autocode.spring.project.service.EmployeeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -29,7 +31,15 @@ public class EmployeeController {
     }
 
     @PostMapping("/new")
-    public String create(@ModelAttribute("employee") EmployeeDTO employee) {
+    public String create(@Valid @ModelAttribute("employee") EmployeeDTO employee,
+                         BindingResult result, Model model) {
+        if (employee.getPassword() == null || employee.getPassword().isBlank()) {
+            result.rejectValue("password", "validation.password.required", "Password is required");
+        }
+        if (result.hasErrors()) {
+            model.addAttribute("formAction", "/employees/new");
+            return "employee-form";
+        }
         employeeService.addEmployee(employee);
         return "redirect:/employees";
     }
@@ -45,7 +55,12 @@ public class EmployeeController {
 
     @PostMapping("/edit")
     public String update(@RequestParam("oldEmail") String oldEmail,
-                         @ModelAttribute("employee") EmployeeDTO employee) {
+                         @Valid @ModelAttribute("employee") EmployeeDTO employee,
+                         BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("formAction", "/employees/edit?oldEmail=" + oldEmail);
+            return "employee-form";
+        }
         employeeService.updateEmployeeByEmail(oldEmail, employee);
         return "redirect:/employees";
     }
@@ -53,6 +68,6 @@ public class EmployeeController {
     @PostMapping("/delete")
     public String delete(@RequestParam String email) {
         employeeService.deleteEmployeeByEmail(email);
-        return "redirect:/enployees";
+        return "redirect:/employees";
     }
 }

@@ -11,10 +11,10 @@ import java.util.Map;
 @SessionScope
 public class Cart {
 
-    private final Map<String, Integer> items = new LinkedHashMap<>();   // назва книги → кількість
+    private final Map<String, Integer> items = new LinkedHashMap<>();
 
     public void add(String bookName, int quantity) {
-        items.merge(bookName, quantity, Integer::sum);   // якщо книга вже є, кількості додаються
+        items.merge(bookName, quantity, Integer::sum);
     }
 
     public void remove(String bookName) {

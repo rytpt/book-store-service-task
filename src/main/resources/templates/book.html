@@ -5,17 +5,18 @@
     <title th:text="${book.name}">Book</title>
 </head>
 <body>
+<div th:replace="~{fragments :: lang}"></div>
 <h1 th:text="${book.name}">Name</h1>
-<p>Author: <span th:text="${book.author}"></span></p>
-<p>Genre: <span th:text="${book.genre}"></span></p>
-<p>Age group: <span th:text="${book.ageGroup}"></span></p>
-<p>Language: <span th:text="${book.language}"></span></p>
-<p>Pages: <span th:text="${book.pages}"></span></p>
-<p>Published: <span th:text="${book.publicationDate}"></span></p>
-<p>Price: <span th:text="${book.price}"></span></p>
-<p>Characteristics: <span th:text="${book.characteristics}"></span></p>
-<p>Description: <span th:text="${book.description}"></span></p>
+<p><span th:text="#{field.author}">Author</span>: <span th:text="${book.author}"></span></p>
+<p><span th:text="#{field.genre}">Genre</span>: <span th:text="${book.genre}"></span></p>
+<p><span th:text="#{field.ageGroup}">Age group</span>: <span th:text="#{'enum.AgeGroup.' + ${book.ageGroup}}"></span></p>
+<p><span th:text="#{field.language}">Language</span>: <span th:text="#{'enum.Language.' + ${book.language}}"></span></p>
+<p><span th:text="#{field.pages}">Pages</span>: <span th:text="${book.pages}"></span></p>
+<p><span th:text="#{field.publicationDate}">Published</span>: <span th:text="${book.publicationDate}"></span></p>
+<p><span th:text="#{field.price}">Price</span>: <span th:text="${book.price}"></span></p>
+<p><span th:text="#{field.characteristics}">Characteristics</span>: <span th:text="${book.characteristics}"></span></p>
+<p><span th:text="#{field.description}">Description</span>: <span th:text="${book.description}"></span></p>
 
-<a th:href="@{/books}">← Back to list</a>
+<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
 </body>
 </html>

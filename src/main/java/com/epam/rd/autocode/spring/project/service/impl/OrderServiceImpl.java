@@ -2,7 +2,8 @@ package com.epam.rd.autocode.spring.project.service.impl;
 
 import com.epam.rd.autocode.spring.project.dto.BookItemDTO;
 import com.epam.rd.autocode.spring.project.dto.OrderDTO;
-import com.epam.rd.autocode.spring.project.dto.OrderView;
+import com.epam.rd.autocode.spring.project.exception.OrderException;
+import com.epam.rd.autocode.spring.project.view.OrderView;
 import com.epam.rd.autocode.spring.project.exception.InsufficientFundsException;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
 import com.epam.rd.autocode.spring.project.model.*;
@@ -12,6 +13,7 @@ import com.epam.rd.autocode.spring.project.repo.EmployeeRepository;
 import com.epam.rd.autocode.spring.project.repo.OrderRepository;
 import com.epam.rd.autocode.spring.project.service.OrderService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +21,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -28,7 +31,6 @@ public class OrderServiceImpl implements OrderService {
     private final ClientRepository clientRepository;
     private final EmployeeRepository employeeRepository;
     private final BookRepository bookRepository;
-
 
     @Override
     @Transactional(readOnly = true)
@@ -89,16 +91,19 @@ public class OrderServiceImpl implements OrderService {
         }
 
         if (order.getBookItems().isEmpty()) {
-            throw new IllegalArgumentException("Order must contain at least one book");
+            throw new OrderException("error.order.empty");
         }
         if (client.getBalance().compareTo(total) < 0) {
+            log.warn("Insufficient funds for {}: need {}, have {}", client.getEmail(), total, client.getBalance());
             throw new InsufficientFundsException(
                     "Not enough balance: need " + total + ", have " + client.getBalance());
         }
 
         client.setBalance(client.getBalance().subtract(total));
         order.setPrice(total);
-        return toDto(orderRepository.save(order));
+        Order savedOrder = orderRepository.save(order);
+        log.info("Order placed by {}: {} item(s), total {}", client.getEmail(), savedOrder.getBookItems().size(), total);
+        return toDto(savedOrder);
     }
 
     @Override
@@ -107,13 +112,14 @@ public class OrderServiceImpl implements OrderService {
                 .orElseThrow(() -> new NotFoundException("Order not found: " + orderId));
 
         if (order.getEmployee() != null) {
-            throw new IllegalStateException("Order " + orderId + " is already confirmed");
+            throw new OrderException("error.order.confirmed");
         }
 
         Employee employee = employeeRepository.findByEmail(employeeEmail)
                 .orElseThrow(() -> new NotFoundException("Employee not found: " + employeeEmail));
 
         order.setEmployee(employee);
+        log.info("Order {} confirmed by {}", orderId, employeeEmail);
         return toDto(order);
     }
 

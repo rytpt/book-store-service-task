@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Pending orders</title></head>
+<head><meta charset="UTF-8"><title th:text="#{pending.title}">Pending orders</title></head>
 <body>
-<h1>Orders waiting for confirmation</h1>
+<div th:replace="~{fragments :: lang}"></div>
+<h1 th:text="#{pending.title}">Orders waiting for confirmation</h1>
 
-<p th:if="${#lists.isEmpty(views)}">No pending orders.</p>
+<p th:if="${#lists.isEmpty(views)}" th:text="#{pending.empty}">No pending orders.</p>
 
 <table border="1" cellpadding="6" th:unless="${#lists.isEmpty(views)}">
-    <tr><th>ID</th><th>Date</th><th>Client</th><th>Books</th><th>Total</th><th>Confirm</th></tr>
+    <tr>
+        <th th:text="#{pending.id}">ID</th>
+        <th th:text="#{orders.date}">Date</th>
+        <th th:text="#{orders.client}">Client</th>
+        <th th:text="#{orders.books}">Books</th>
+        <th th:text="#{orders.total}">Total</th>
+        <th th:text="#{common.confirm}">Confirm</th>
+    </tr>
     <tr th:each="v : ${views}">
         <td th:text="${v.id}"></td>
         <td th:text="${#temporals.format(v.order.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
@@ -18,11 +26,11 @@
         <td th:text="${v.order.price}"></td>
         <td>
             <form th:action="@{/orders/{id}/confirm(id=${v.id})}" method="post">
-                <button type="submit">Confirm</button>
+                <button type="submit" th:text="#{common.confirm}">Confirm</button>
             </form>
         </td>
     </tr>
 </table>
-<a th:href="@{/books}">← Books</a>
+<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
 </body>
 </html>

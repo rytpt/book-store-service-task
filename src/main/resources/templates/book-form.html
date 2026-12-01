@@ -1,37 +1,52 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Book form</title>
+    <meta charset="UTF-8"><title th:text="#{book.title}">Book form</title>
+    <style>.field-error { border: 2px solid red; } .err { color: red; }</style>
 </head>
 <body>
-<h1>Book</h1>
+<div th:replace="~{fragments :: lang}"></div>
+<h1 th:text="#{book.title}">Book</h1>
 
 <form th:action="@{${formAction}}" th:object="${book}" method="post">
-    <p>Name: <input type="text" th:field="*{name}"></p>
-    <p>Author: <input type="text" th:field="*{author}"></p>
-    <p>Genre: <input type="text" th:field="*{genre}"></p>
+    <p><span th:text="#{field.name}">Name</span>: <input type="text" th:field="*{name}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></p>
 
-    <p>Age group:
-        <select th:field="*{ageGroup}">
-            <option th:each="g : ${ageGroups}" th:value="${g}" th:text="${g}"></option>
+    <p><span th:text="#{field.author}">Author</span>: <input type="text" th:field="*{author}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span></p>
+
+    <p><span th:text="#{field.genre}">Genre</span>: <input type="text" th:field="*{genre}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></span></p>
+
+    <p><span th:text="#{field.ageGroup}">Age group</span>:
+        <select th:field="*{ageGroup}" th:errorclass="field-error">
+            <option th:each="g : ${ageGroups}" th:value="${g}" th:text="#{'enum.AgeGroup.' + ${g}}"></option>
         </select>
-    </p>
+        <span class="err" th:if="${#fields.hasErrors('ageGroup')}" th:errors="*{ageGroup}"></span></p>
 
-    <p>Language:
-        <select th:field="*{language}">
-            <option th:each="l : ${languages}" th:value="${l}" th:text="${l}"></option>
+    <p><span th:text="#{field.language}">Language</span>:
+        <select th:field="*{language}" th:errorclass="field-error">
+            <option th:each="l : ${languages}" th:value="${l}" th:text="#{'enum.Language.' + ${l}}"></option>
         </select>
-    </p>
+        <span class="err" th:if="${#fields.hasErrors('language')}" th:errors="*{language}"></span></p>
 
-    <p>Price: <input type="number" step="0.01" th:field="*{price}"></p>
-    <p>Publication date: <input type="date" th:field="*{publicationDate}"></p>
-    <p>Pages: <input type="number" th:field="*{pages}"></p>
-    <p>Characteristics: <input type="text" th:field="*{characteristics}"></p>
-    <p>Description: <textarea th:field="*{description}"></textarea></p>
+    <p><span th:text="#{field.price}">Price</span>: <input type="number" step="0.01" th:field="*{price}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span></p>
 
-    <button type="submit">Save</button>
-    <a th:href="@{/books}">Cancel</a>
+    <p><span th:text="#{field.publicationDate}">Publication date</span>: <input type="date" th:field="*{publicationDate}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('publicationDate')}" th:errors="*{publicationDate}"></span></p>
+
+    <p><span th:text="#{field.pages}">Pages</span>: <input type="number" th:field="*{pages}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}"></span></p>
+
+    <p><span th:text="#{field.characteristics}">Characteristics</span>: <input type="text" th:field="*{characteristics}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('characteristics')}" th:errors="*{characteristics}"></span></p>
+
+    <p><span th:text="#{field.description}">Description</span>: <textarea th:field="*{description}" th:errorclass="field-error"></textarea>
+        <span class="err" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span></p>
+
+    <button type="submit" th:text="#{common.save}">Save</button>
+    <a th:href="@{/books}" th:text="#{common.cancel}">Cancel</a>
 </form>
 </body>
 </html>

@@ -1,16 +1,30 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Employee form</title></head>
+<head>
+    <meta charset="UTF-8"><title th:text="#{employee.title}">Employee form</title>
+    <style>.field-error { border: 2px solid red; } .err { color: red; }</style>
+</head>
 <body>
-<h1>Employee</h1>
+<div th:replace="~{fragments :: lang}"></div>
+<h1 th:text="#{employee.title}">Employee</h1>
 <form th:action="@{${formAction}}" th:object="${employee}" method="post">
-    <p>Email: <input type="text" th:field="*{email}"></p>
-    <p>Password: <input type="password" th:field="*{password}"></p>
-    <p>Name: <input type="text" th:field="*{name}"></p>
-    <p>Phone: <input type="text" th:field="*{phone}"></p>
-    <p>BirthDate: <input type="date" th:field="*{birthDate}"></p>
-    <button type="submit">Save</button>
-    <a th:href="@{/employees}">Cancel</a>
+    <p><span th:text="#{field.email}">Email</span>: <input type="text" th:field="*{email}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
+
+    <p><span th:text="#{field.password}">Password</span>: <input type="password" th:field="*{password}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span></p>
+
+    <p><span th:text="#{field.name}">Name</span>: <input type="text" th:field="*{name}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></p>
+
+    <p><span th:text="#{field.phone}">Phone</span>: <input type="text" th:field="*{phone}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span></p>
+
+    <p><span th:text="#{field.birthDate}">Birth date</span>: <input type="date" th:field="*{birthDate}" th:errorclass="field-error">
+        <span class="err" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></span></p>
+
+    <button type="submit" th:text="#{common.save}">Save</button>
+    <a th:href="@{/employees}" th:text="#{common.cancel}">Cancel</a>
 </form>
 </body>
 </html>
