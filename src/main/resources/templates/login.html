@@ -1,17 +1,28 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="#{login.title}">Login</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{login.title}">Login</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
+</head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{login.title}">Login</h1>
-<p th:if="${param.error}" style="color:red" th:text="#{login.invalid}">Invalid email or password</p>
-<p th:if="${param.blocked}" style="color:red" th:text="#{login.blocked}">Your account is blocked</p>
-<p th:if="${param.logout}" th:text="#{login.logout}">You have been logged out</p>
 
-<form th:action="@{/login}" method="post">
-    <p><span th:text="#{field.email}">Email</span>: <input type="text" name="username"></p>
-    <p><span th:text="#{field.password}">Password</span>: <input type="password" name="password"></p>
-    <button type="submit" th:text="#{login.button}">Login</button>
-</form>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{login.title}">Login</h1>
+</div>
+
+<div class="content">
+    <p class="err" th:if="${param.error}" th:text="#{login.invalid}">Invalid email or password</p>
+    <p class="err" th:if="${param.blocked}" th:text="#{login.blocked}">Your account is blocked</p>
+    <p th:if="${param.logout}" th:text="#{login.logout}">You have been logged out</p>
+
+    <form th:action="@{/login}" method="post">
+        <p><span th:text="#{field.email}">Email</span>: <input type="text" name="username"></p>
+        <p><span th:text="#{field.password}">Password</span>: <input type="password" name="password"></p>
+        <button type="submit" th:text="#{login.button}">Login</button>
+    </form>
+</div>
+
 </body>
 </html>

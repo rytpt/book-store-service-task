@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8"><title th:text="#{client.title}">Client form</title>
-    <style>.field-error { border: 2px solid red; } .err { color: red; }</style>
+    <meta charset="UTF-8">
+    <title th:text="#{client.title}">Client form</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
 </head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{client.title}">Client</h1>
-<form th:action="@{${formAction}}" th:object="${client}" method="post">
-    <p><span th:text="#{field.email}">Email</span>: <input type="text" th:field="*{email}" th:errorclass="field-error">
-        <span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
 
-    <p><span th:text="#{field.password}">Password</span>: <input type="password" th:field="*{password}" th:errorclass="field-error">
-        <span class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span></p>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{client.title}">Client</h1>
+</div>
 
-    <p><span th:text="#{field.name}">Name</span>: <input type="text" th:field="*{name}" th:errorclass="field-error">
-        <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></p>
+<div class="content">
+    <form th:action="@{${formAction}}" th:object="${client}" method="post">
+        <p><span th:text="#{field.email}">Email</span>: <input type="text" th:field="*{email}" th:errorclass="field-error">
+            <span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
 
-    <p><span th:text="#{field.balance}">Balance</span>: <input type="number" step="0.01" th:field="*{balance}" th:errorclass="field-error">
-        <span class="err" th:if="${#fields.hasErrors('balance')}" th:errors="*{balance}"></span></p>
+        <p><span th:text="#{field.password}">Password</span>: <input type="password" th:field="*{password}" th:errorclass="field-error">
+            <span class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span></p>
 
-    <button type="submit" th:text="#{common.save}">Save</button>
-    <a th:href="@{/clients}" th:text="#{common.cancel}">Cancel</a>
-</form>
+        <p><span th:text="#{field.name}">Name</span>: <input type="text" th:field="*{name}" th:errorclass="field-error">
+            <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></p>
+
+        <p><span th:text="#{field.balance}">Balance</span>: <input type="number" step="0.01" th:field="*{balance}" th:errorclass="field-error">
+            <span class="err" th:if="${#fields.hasErrors('balance')}" th:errors="*{balance}"></span></p>
+
+        <button type="submit" th:text="#{common.save}">Save</button>
+        <a th:href="@{/clients}" th:text="#{common.cancel}">Cancel</a>
+    </form>
+</div>
+
 </body>
 </html>

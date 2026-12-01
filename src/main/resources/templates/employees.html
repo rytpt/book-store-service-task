@@ -1,32 +1,42 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="#{employees.title}">Employees</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{employees.title}">Employees</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
+</head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{employees.title}">Employees</h1>
-<a th:href="@{/employees/new}" th:text="#{employees.add}">+ Add employee</a> |
-<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
 
-<table border="1" cellpadding="6">
-    <tr>
-        <th th:text="#{field.email}">Email</th>
-        <th th:text="#{field.name}">Name</th>
-        <th th:text="#{field.phone}">Phone</th>
-        <th th:text="#{field.birthDate}">Birth date</th>
-        <th th:text="#{common.actions}">Actions</th>
-    </tr>
-    <tr th:each="e : ${employees}">
-        <td th:text="${e.email}"></td>
-        <td th:text="${e.name}"></td>
-        <td th:text="${e.phone}"></td>
-        <td th:text="${e.birthDate}"></td>
-        <td>
-            <a th:href="@{/employees/edit(email=${e.email})}" th:text="#{common.edit}">Edit</a>
-            <form th:action="@{/employees/delete(email=${e.email})}" method="post" style="display:inline">
-                <button type="submit" th:text="#{common.delete}">Delete</button>
-            </form>
-        </td>
-    </tr>
-</table>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{employees.title}">Employees</h1>
+    <a th:href="@{/employees/new}" th:text="#{employees.add}">+ Add employee</a> |
+    <a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
+</div>
+
+<div class="content">
+    <table>
+        <tr>
+            <th th:text="#{field.email}">Email</th>
+            <th th:text="#{field.name}">Name</th>
+            <th th:text="#{field.phone}">Phone</th>
+            <th th:text="#{field.birthDate}">Birth date</th>
+            <th th:text="#{common.actions}">Actions</th>
+        </tr>
+        <tr th:each="e : ${employees}">
+            <td th:text="${e.email}"></td>
+            <td th:text="${e.name}"></td>
+            <td th:text="${e.phone}"></td>
+            <td th:text="${e.birthDate}"></td>
+            <td>
+                <a th:href="@{/employees/edit(email=${e.email})}" th:text="#{common.edit}">Edit</a>
+                <form th:action="@{/employees/delete(email=${e.email})}" method="post" style="display:inline">
+                    <button type="submit" th:text="#{common.delete}">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</div>
+
 </body>
 </html>

@@ -1,46 +1,58 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="#{cart.title}">Cart</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{cart.title}">Cart</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
+</head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{cart.title}">Cart</h1>
 
-<p th:if="${#lists.isEmpty(rows)}" th:text="#{cart.empty}">Your cart is empty.</p>
-
-<div th:unless="${#lists.isEmpty(rows)}">
-    <table border="1" cellpadding="6">
-        <tr>
-            <th th:text="#{cart.book}">Book</th>
-            <th th:text="#{field.price}">Price</th>
-            <th th:text="#{field.quantity}">Quantity</th>
-            <th th:text="#{cart.subtotal}">Subtotal</th>
-            <th></th>
-        </tr>
-        <tr th:each="row : ${rows}">
-            <td th:text="${row.book.name}"></td>
-            <td th:text="${row.book.price}"></td>
-            <td th:text="${row.quantity}"></td>
-            <td th:text="${row.subtotal}"></td>
-            <td>
-                <form th:action="@{/cart/remove}" method="post">
-                    <input type="hidden" name="bookName" th:value="${row.book.name}">
-                    <button type="submit" th:text="#{common.remove}">Remove</button>
-                </form>
-            </td>
-        </tr>
-    </table>
-
-    <p><b><span th:text="#{cart.total}">Total</span>: <span th:text="${total}"></span></b></p>
-
-    <form th:action="@{/cart/checkout}" method="post">
-        <button type="submit" th:text="#{cart.placeOrder}">Place order</button>
-    </form>
-
-    <form th:action="@{/cart/clear}" method="post">
-        <button type="submit" th:text="#{cart.clear}">Clear cart</button>
-    </form>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{cart.title}">Cart</h1>
 </div>
 
-<a th:href="@{/books}" th:text="#{nav.continueShopping}">← Continue shopping</a>
+<div class="content">
+
+    <p th:if="${#lists.isEmpty(rows)}" th:text="#{cart.empty}">Your cart is empty.</p>
+
+    <div th:unless="${#lists.isEmpty(rows)}">
+        <table>
+            <tr>
+                <th th:text="#{cart.book}">Book</th>
+                <th th:text="#{field.price}">Price</th>
+                <th th:text="#{field.quantity}">Quantity</th>
+                <th th:text="#{cart.subtotal}">Subtotal</th>
+                <th></th>
+            </tr>
+            <tr th:each="row : ${rows}">
+                <td th:text="${row.book.name}"></td>
+                <td th:text="${row.book.price}"></td>
+                <td th:text="${row.quantity}"></td>
+                <td th:text="${row.subtotal}"></td>
+                <td>
+                    <form th:action="@{/cart/remove}" method="post">
+                        <input type="hidden" name="bookName" th:value="${row.book.name}">
+                        <button type="submit" th:text="#{common.remove}">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+
+        <p><b><span th:text="#{cart.total}">Total</span>: <span th:text="${total}"></span></b></p>
+
+        <form th:action="@{/cart/checkout}" method="post">
+            <button type="submit" th:text="#{cart.placeOrder}">Place order</button>
+        </form>
+        <br>
+        <form th:action="@{/cart/clear}" method="post">
+            <button type="submit" th:text="#{cart.clear}">Clear cart</button>
+        </form>
+        <br>
+    </div>
+
+    <a th:href="@{/books}" th:text="#{nav.continueShopping}">← Continue shopping</a>
+</div>
+
 </body>
 </html>

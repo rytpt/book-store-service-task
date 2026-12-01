@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style th:fragment="styles">
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .topbar { background: #2c3e50; color: white; padding: 10px 20px; }
+        .topbar a { color: white; }
+        .topbar h1 { margin: 0 0 5px 0; font-size: 22px; }
+        .content { padding: 15px 20px; }
+        table { border-collapse: collapse; }
+        th { background: #dde3ea; }
+        th, td { border: 1px solid #999; padding: 6px; }
+        .err { color: red; }
+        .field-error { border: 2px solid red; }
+    </style>
+</head>
 <body>
-<div th:fragment="lang" style="text-align:right">
+<div th:fragment="lang">
     <a href="?lang=en">EN</a> | <a href="?lang=uk">UK</a>
 </div>
 </body>

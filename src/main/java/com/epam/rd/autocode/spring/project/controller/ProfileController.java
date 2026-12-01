@@ -2,10 +2,12 @@ package com.epam.rd.autocode.spring.project.controller;
 
 import com.epam.rd.autocode.spring.project.dto.ClientDTO;
 import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.ClientService;
 import com.epam.rd.autocode.spring.project.service.EmployeeService;
 import com.epam.rd.autocode.spring.project.view.ProfileClientForm;
 import com.epam.rd.autocode.spring.project.view.ProfileEmployeeForm;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -81,6 +83,12 @@ public class ProfileController {
                                 HttpServletRequest request, HttpServletResponse response) {
         clientService.deleteClientByEmail(auth.getName());
         new SecurityContextLogoutHandler().logout(request, response, auth);
+
+        Cookie cookie = new Cookie(JwtService.COOKIE_NAME, null);
+        cookie.setMaxAge(0);
+        cookie.setPath("/");
+        response.addCookie(cookie);
+
         return "redirect:/login?logout";
     }
 

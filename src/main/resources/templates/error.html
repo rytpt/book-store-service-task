@@ -1,20 +1,30 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="#{app.title}">Error</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{app.title}">Error</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
+</head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="${status}">500</h1>
 
-<p th:if="${!#strings.isEmpty(message)}" th:text="${message}"></p>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="${status}">500</h1>
+</div>
 
-<p th:if="${#strings.isEmpty(message)}" th:switch="${status}">
-    <span th:case="403" th:text="#{error.forbidden}">Forbidden</span>
-    <span th:case="404" th:text="#{error.pageNotFound}">Not found</span>
-    <span th:case="400" th:text="#{error.badRequest}">Bad request</span>
-    <span th:case="405" th:text="#{error.methodNotAllowed}">Method not allowed</span>
-    <span th:case="*" th:text="#{error.unknown}">Something went wrong</span>
-</p>
+<div class="content">
+    <p th:if="${!#strings.isEmpty(message)}" th:text="${message}"></p>
 
-<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back to books</a>
+    <p th:if="${#strings.isEmpty(message)}" th:switch="${status}">
+        <span th:case="403" th:text="#{error.forbidden}">Forbidden</span>
+        <span th:case="404" th:text="#{error.pageNotFound}">Not found</span>
+        <span th:case="400" th:text="#{error.badRequest}">Bad request</span>
+        <span th:case="405" th:text="#{error.methodNotAllowed}">Method not allowed</span>
+        <span th:case="*" th:text="#{error.unknown}">Something went wrong</span>
+    </p>
+
+    <a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back to books</a>
+</div>
+
 </body>
 </html>

@@ -5,6 +5,7 @@ import com.epam.rd.autocode.spring.project.dto.BookDTO;
 import com.epam.rd.autocode.spring.project.exception.AlreadyExistException;
 import com.epam.rd.autocode.spring.project.model.enums.AgeGroup;
 import com.epam.rd.autocode.spring.project.model.enums.Language;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.BookService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
 import org.junit.jupiter.api.Test;
@@ -39,6 +40,7 @@ class BookControllerTest {
 
     @MockBean BookService bookService;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     private BookDTO book(String name) {
         BookDTO b = new BookDTO();

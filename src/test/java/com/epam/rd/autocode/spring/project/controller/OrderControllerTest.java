@@ -6,6 +6,7 @@ import com.epam.rd.autocode.spring.project.dto.OrderDTO;
 import com.epam.rd.autocode.spring.project.exception.InsufficientFundsException;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
 import com.epam.rd.autocode.spring.project.exception.OrderException;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.OrderService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
 import com.epam.rd.autocode.spring.project.view.OrderView;
@@ -41,6 +42,7 @@ class OrderControllerTest {
     @MockBean
     OrderService orderService;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     private OrderDTO order() {
         return new OrderDTO("c@c.com", null, LocalDateTime.now(), new BigDecimal("10.00"),

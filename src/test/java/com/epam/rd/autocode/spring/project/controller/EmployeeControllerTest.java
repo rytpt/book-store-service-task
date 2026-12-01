@@ -1,9 +1,9 @@
 package com.epam.rd.autocode.spring.project.controller;
 
 import com.epam.rd.autocode.spring.project.conf.SecurityConfig;
-import com.epam.rd.autocode.spring.project.conf.SecurityConfig;
 import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
 import com.epam.rd.autocode.spring.project.exception.AlreadyExistException;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.EmployeeService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
 import org.junit.jupiter.api.Test;
@@ -37,6 +37,7 @@ class EmployeeControllerTest {
     @Autowired MockMvc mvc;
     @MockBean EmployeeService employeeService;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     private EmployeeDTO employee() {
         return new EmployeeDTO("e@e.com", "HASH", "Emp", "555-123-4567", LocalDate.of(1990, 1, 1));

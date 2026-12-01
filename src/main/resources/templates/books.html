@@ -1,106 +1,212 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org"-->
+<!--      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title th:text="#{app.title}">Books</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div th:replace="~{fragments :: lang}"></div>-->
+<!--<h1 th:text="#{app.title}">Book Store</h1>-->
+
+<!--<div>-->
+<!--    <span th:text="#{common.loggedAs}">Logged in as</span> <b sec:authentication="name"></b>-->
+<!--    <a th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>-->
+<!--    <form th:action="@{/logout}" method="post" style="display:inline">-->
+<!--        <button type="submit" th:text="#{nav.logout}">Logout</button>-->
+<!--    </form>-->
+<!--</div>-->
+
+<!--<div sec:authorize="hasRole('CUSTOMER')">-->
+<!--    <a th:href="@{/cart}" th:text="#{nav.cart}">Cart</a> |-->
+<!--    <a th:href="@{/orders/my}" th:text="#{nav.myOrders}">My orders</a>-->
+<!--</div>-->
+
+<!--<div sec:authorize="hasRole('EMPLOYEE')">-->
+<!--    <a th:href="@{/books/new}" th:text="#{nav.addBook}">+ Add book</a> |-->
+<!--    <a th:href="@{/clients}" th:text="#{nav.clients}">Clients</a> |-->
+<!--    <a th:href="@{/employees}" th:text="#{nav.employees}">Employees</a> |-->
+<!--    <a th:href="@{/orders/pending}" th:text="#{nav.pendingOrders}">Pending orders</a> |-->
+<!--    <a th:href="@{/orders/confirmed}" th:text="#{nav.confirmedOrders}">My confirmed orders</a>-->
+<!--</div>-->
+
+<!--<div sec:authorize="hasRole('ADMIN')">-->
+<!--    <a th:href="@{/clients}" th:text="#{nav.clients}">Clients</a> |-->
+<!--    <a th:href="@{/employees}" th:text="#{nav.employees}">Employees</a>-->
+<!--</div>-->
+
+<!--<form th:action="@{/books}" method="get">-->
+<!--    <input type="text" name="q" th:value="${q}" th:placeholder="#{books.search}">-->
+<!--    <input type="hidden" name="sort" th:value="${sort}">-->
+<!--    <input type="hidden" name="dir" th:value="${dir}">-->
+<!--    <button type="submit" th:text="#{books.searchButton}">Search</button>-->
+<!--    <a th:href="@{/books}" th:text="#{books.reset}">Reset</a>-->
+<!--</form>-->
+
+<!--<table border="1" cellpadding="6">-->
+<!--    <tr>-->
+<!--        <th>-->
+<!--            <a th:href="@{/books(q=${q}, sort='name', dir=${sort == 'name' && dir == 'asc'} ? 'desc' : 'asc')}"-->
+<!--               th:text="#{field.name}">Name</a>-->
+<!--        </th>-->
+<!--        <th>-->
+<!--            <a th:href="@{/books(q=${q}, sort='author', dir=${sort == 'author' && dir == 'asc'} ? 'desc' : 'asc')}"-->
+<!--               th:text="#{field.author}">Author</a>-->
+<!--        </th>-->
+<!--        <th>-->
+<!--            <a th:href="@{/books(q=${q}, sort='genre', dir=${sort == 'genre' && dir == 'asc'} ? 'desc' : 'asc')}"-->
+<!--               th:text="#{field.genre}">Genre</a>-->
+<!--        </th>-->
+<!--        <th th:text="#{field.ageGroup}">Age group</th>-->
+<!--        <th>-->
+<!--            <a th:href="@{/books(q=${q}, sort='price', dir=${sort == 'price' && dir == 'asc'} ? 'desc' : 'asc')}"-->
+<!--               th:text="#{field.price}">Price</a>-->
+<!--        </th>-->
+<!--        <th sec:authorize="hasRole('EMPLOYEE')" th:text="#{common.actions}">Actions</th>-->
+<!--        <th sec:authorize="hasRole('CUSTOMER')" th:text="#{nav.cart}">Cart</th>-->
+<!--    </tr>-->
+<!--    <tr th:each="book : ${books.content}">-->
+<!--        <td><a th:href="@{/books/{name}(name=${book.name})}" th:text="${book.name}">Name</a></td>-->
+<!--        <td th:text="${book.author}">Author</td>-->
+<!--        <td th:text="${book.genre}">Genre</td>-->
+<!--        <td th:text="#{'enum.AgeGroup.' + ${book.ageGroup}}">Age</td>-->
+<!--        <td th:text="${book.price}">0</td>-->
+
+<!--        <td sec:authorize="hasRole('EMPLOYEE')">-->
+<!--            <a th:href="@{/books/{name}/edit(name=${book.name})}" th:text="#{common.edit}">Edit</a>-->
+<!--            <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline">-->
+<!--                <button type="submit" th:text="#{common.delete}">Delete</button>-->
+<!--            </form>-->
+<!--        </td>-->
+
+<!--        <td sec:authorize="hasRole('CUSTOMER')">-->
+<!--            <form th:action="@{/cart/add}" method="post">-->
+<!--                <input type="hidden" name="bookName" th:value="${book.name}">-->
+<!--                <input type="number" name="quantity" value="1" min="1" style="width:50px">-->
+<!--                <button type="submit" th:text="#{common.add}">Add</button>-->
+<!--            </form>-->
+<!--        </td>-->
+<!--    </tr>-->
+<!--</table>-->
+
+<!--<p th:if="${books.empty}" th:text="#{books.notFound}">No books found.</p>-->
+
+<!--<div th:if="${books.totalPages > 1}">-->
+<!--    <a th:if="${books.hasPrevious()}"-->
+<!--       th:href="@{/books(page=${books.number - 1}, size=${books.size}, q=${q}, sort=${sort}, dir=${dir})}"-->
+<!--       th:text="#{books.prev}">Previous</a>-->
+
+<!--    <span th:text="${books.number + 1} + ' / ' + ${books.totalPages}"></span>-->
+
+<!--    <a th:if="${books.hasNext()}"-->
+<!--       th:href="@{/books(page=${books.number + 1}, size=${books.size}, q=${q}, sort=${sort}, dir=${dir})}"-->
+<!--       th:text="#{books.next}">Next</a>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{app.title}">Books</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
 </head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{app.title}">Book Store</h1>
 
-<div>
-    <span th:text="#{common.loggedAs}">Logged in as</span> <b sec:authentication="name"></b>
-    <a th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{app.title}">Book Store</h1>
+    <span th:text="#{common.loggedAs}">Logged in as</span> <b sec:authentication="name"></b> |
+    <a sec:authorize="hasAnyRole('CUSTOMER','EMPLOYEE')" th:href="@{/profile}" th:text="#{nav.profile}">Profile</a>
     <form th:action="@{/logout}" method="post" style="display:inline">
         <button type="submit" th:text="#{nav.logout}">Logout</button>
     </form>
 </div>
 
-<div sec:authorize="hasRole('CUSTOMER')">
-    <a th:href="@{/cart}" th:text="#{nav.cart}">Cart</a> |
-    <a th:href="@{/orders/my}" th:text="#{nav.myOrders}">My orders</a>
-</div>
+<div class="content">
 
-<div sec:authorize="hasRole('EMPLOYEE')">
-    <a th:href="@{/books/new}" th:text="#{nav.addBook}">+ Add book</a> |
-    <a th:href="@{/clients}" th:text="#{nav.clients}">Clients</a> |
-    <a th:href="@{/employees}" th:text="#{nav.employees}">Employees</a> |
-    <a th:href="@{/orders/pending}" th:text="#{nav.pendingOrders}">Pending orders</a> |
-    <a th:href="@{/orders/confirmed}" th:text="#{nav.confirmedOrders}">My confirmed orders</a>
-</div>
+    <div sec:authorize="hasRole('CUSTOMER')">
+        <a th:href="@{/cart}" th:text="#{nav.cart}">Cart</a> |
+        <a th:href="@{/orders/my}" th:text="#{nav.myOrders}">My orders</a>
+    </div>
 
-<div sec:authorize="hasRole('ADMIN')">
-    <a th:href="@{/clients}" th:text="#{nav.clients}">Clients</a> |
-    <a th:href="@{/employees}" th:text="#{nav.employees}">Employees</a>
-</div>
+    <div sec:authorize="hasRole('EMPLOYEE')">
+        <a th:href="@{/books/new}" th:text="#{nav.addBook}">+ Add book</a> |
+        <a th:href="@{/clients}" th:text="#{nav.clients}">Clients</a> |
+        <a th:href="@{/employees}" th:text="#{nav.employees}">Employees</a> |
+        <a th:href="@{/orders/pending}" th:text="#{nav.pendingOrders}">Pending orders</a> |
+        <a th:href="@{/orders/confirmed}" th:text="#{nav.confirmedOrders}">My confirmed orders</a>
+    </div>
 
-<form th:action="@{/books}" method="get">
-    <input type="text" name="q" th:value="${q}" th:placeholder="#{books.search}">
-    <input type="hidden" name="sort" th:value="${sort}">
-    <input type="hidden" name="dir" th:value="${dir}">
-    <button type="submit" th:text="#{books.searchButton}">Search</button>
-    <a th:href="@{/books}" th:text="#{books.reset}">Reset</a>
-</form>
+    <div sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/clients}" th:text="#{nav.clients}">Clients</a> |
+        <a th:href="@{/employees}" th:text="#{nav.employees}">Employees</a>
+    </div>
+    <br>
 
-<table border="1" cellpadding="6">
-    <tr>
-        <th>
-            <a th:href="@{/books(q=${q}, sort='name', dir=${sort == 'name' && dir == 'asc'} ? 'desc' : 'asc')}"
-               th:text="#{field.name}">Name</a>
-        </th>
-        <th>
-            <a th:href="@{/books(q=${q}, sort='author', dir=${sort == 'author' && dir == 'asc'} ? 'desc' : 'asc')}"
-               th:text="#{field.author}">Author</a>
-        </th>
-        <th>
-            <a th:href="@{/books(q=${q}, sort='genre', dir=${sort == 'genre' && dir == 'asc'} ? 'desc' : 'asc')}"
-               th:text="#{field.genre}">Genre</a>
-        </th>
-        <th th:text="#{field.ageGroup}">Age group</th>
-        <th>
-            <a th:href="@{/books(q=${q}, sort='price', dir=${sort == 'price' && dir == 'asc'} ? 'desc' : 'asc')}"
-               th:text="#{field.price}">Price</a>
-        </th>
-        <th sec:authorize="hasRole('EMPLOYEE')" th:text="#{common.actions}">Actions</th>
-        <th sec:authorize="hasRole('CUSTOMER')" th:text="#{nav.cart}">Cart</th>
-    </tr>
-    <tr th:each="book : ${books.content}">
-        <td><a th:href="@{/books/{name}(name=${book.name})}" th:text="${book.name}">Name</a></td>
-        <td th:text="${book.author}">Author</td>
-        <td th:text="${book.genre}">Genre</td>
-        <td th:text="#{'enum.AgeGroup.' + ${book.ageGroup}}">Age</td>
-        <td th:text="${book.price}">0</td>
+    <form th:action="@{/books}" method="get">
+        <input type="text" name="q" th:value="${q}" th:placeholder="#{books.search}">
+        <input type="hidden" name="sort" th:value="${sort}">
+        <input type="hidden" name="dir" th:value="${dir}">
+        <button type="submit" th:text="#{books.searchButton}">Search</button>
+        <a th:href="@{/books}" th:text="#{books.reset}">Reset</a>
+    </form>
+    <br>
 
-        <td sec:authorize="hasRole('EMPLOYEE')">
-            <a th:href="@{/books/{name}/edit(name=${book.name})}" th:text="#{common.edit}">Edit</a>
-            <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline">
-                <button type="submit" th:text="#{common.delete}">Delete</button>
-            </form>
-        </td>
+    <table>
+        <tr>
+            <th><a th:href="@{/books(q=${q}, sort='name', dir=${sort == 'name' && dir == 'asc'} ? 'desc' : 'asc')}"
+                   th:text="#{field.name}">Name</a></th>
+            <th><a th:href="@{/books(q=${q}, sort='author', dir=${sort == 'author' && dir == 'asc'} ? 'desc' : 'asc')}"
+                   th:text="#{field.author}">Author</a></th>
+            <th><a th:href="@{/books(q=${q}, sort='genre', dir=${sort == 'genre' && dir == 'asc'} ? 'desc' : 'asc')}"
+                   th:text="#{field.genre}">Genre</a></th>
+            <th th:text="#{field.ageGroup}">Age group</th>
+            <th><a th:href="@{/books(q=${q}, sort='price', dir=${sort == 'price' && dir == 'asc'} ? 'desc' : 'asc')}"
+                   th:text="#{field.price}">Price</a></th>
+            <th sec:authorize="hasRole('EMPLOYEE')" th:text="#{common.actions}">Actions</th>
+            <th sec:authorize="hasRole('CUSTOMER')" th:text="#{nav.cart}">Cart</th>
+        </tr>
+        <tr th:each="book : ${books.content}">
+            <td><a th:href="@{/books/{name}(name=${book.name})}" th:text="${book.name}">Name</a></td>
+            <td th:text="${book.author}">Author</td>
+            <td th:text="${book.genre}">Genre</td>
+            <td th:text="#{'enum.AgeGroup.' + ${book.ageGroup}}">Age</td>
+            <td th:text="${book.price}">0</td>
 
-        <td sec:authorize="hasRole('CUSTOMER')">
-            <form th:action="@{/cart/add}" method="post">
-                <input type="hidden" name="bookName" th:value="${book.name}">
-                <input type="number" name="quantity" value="1" min="1" style="width:50px">
-                <button type="submit" th:text="#{common.add}">Add</button>
-            </form>
-        </td>
-    </tr>
-</table>
+            <td sec:authorize="hasRole('EMPLOYEE')">
+                <a th:href="@{/books/{name}/edit(name=${book.name})}" th:text="#{common.edit}">Edit</a>
+                <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline">
+                    <button type="submit" th:text="#{common.delete}">Delete</button>
+                </form>
+            </td>
 
-<p th:if="${books.empty}" th:text="#{books.notFound}">No books found.</p>
+            <td sec:authorize="hasRole('CUSTOMER')">
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="bookName" th:value="${book.name}">
+                    <input type="number" name="quantity" value="1" min="1" style="width:50px">
+                    <button type="submit" th:text="#{common.add}">Add</button>
+                </form>
+            </td>
+        </tr>
+    </table>
 
-<div th:if="${books.totalPages > 1}">
-    <a th:if="${books.hasPrevious()}"
-       th:href="@{/books(page=${books.number - 1}, size=${books.size}, q=${q}, sort=${sort}, dir=${dir})}"
-       th:text="#{books.prev}">Previous</a>
+    <p th:if="${books.empty}" th:text="#{books.notFound}">No books found.</p>
 
-    <span th:text="${books.number + 1} + ' / ' + ${books.totalPages}"></span>
+    <div th:if="${books.totalPages > 1}">
+        <a th:if="${books.hasPrevious()}"
+           th:href="@{/books(page=${books.number - 1}, size=${books.size}, q=${q}, sort=${sort}, dir=${dir})}"
+           th:text="#{books.prev}">Previous</a>
 
-    <a th:if="${books.hasNext()}"
-       th:href="@{/books(page=${books.number + 1}, size=${books.size}, q=${q}, sort=${sort}, dir=${dir})}"
-       th:text="#{books.next}">Next</a>
+        <span th:text="${books.number + 1} + ' / ' + ${books.totalPages}"></span>
+
+        <a th:if="${books.hasNext()}"
+           th:href="@{/books(page=${books.number + 1}, size=${books.size}, q=${q}, sort=${sort}, dir=${dir})}"
+           th:text="#{books.next}">Next</a>
+    </div>
+
 </div>
 </body>
 </html>

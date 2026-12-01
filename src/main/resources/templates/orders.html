@@ -1,27 +1,39 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="#{orders.title}">Orders</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{orders.title}">Orders</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
+</head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{orders.title}">Orders</h1>
-<table border="1" cellpadding="6">
-    <tr>
-        <th th:text="#{orders.date}">Date</th>
-        <th th:text="#{orders.client}">Client</th>
-        <th th:text="#{orders.employee}">Employee</th>
-        <th th:text="#{orders.books}">Books</th>
-        <th th:text="#{orders.total}">Total</th>
-    </tr>
-    <tr th:each="o : ${orders}">
-        <td th:text="${#temporals.format(o.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
-        <td th:text="${o.clientEmail}"></td>
-        <td th:text="${o.employeeEmail != null} ? ${o.employeeEmail} : #{orders.notConfirmed}"></td>
-        <td>
-            <div th:each="b : ${o.bookItems}" th:text="${b.bookName} + ' × ' + ${b.quantity}"></div>
-        </td>
-        <td th:text="${o.price}"></td>
-    </tr>
-</table>
-<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
+
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{orders.title}">Orders</h1>
+</div>
+
+<div class="content">
+    <table>
+        <tr>
+            <th th:text="#{orders.date}">Date</th>
+            <th th:text="#{orders.client}">Client</th>
+            <th th:text="#{orders.employee}">Employee</th>
+            <th th:text="#{orders.books}">Books</th>
+            <th th:text="#{orders.total}">Total</th>
+        </tr>
+        <tr th:each="o : ${orders}">
+            <td th:text="${#temporals.format(o.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${o.clientEmail}"></td>
+            <td th:text="${o.employeeEmail != null} ? ${o.employeeEmail} : #{orders.notConfirmed}"></td>
+            <td>
+                <div th:each="b : ${o.bookItems}" th:text="${b.bookName} + ' × ' + ${b.quantity}"></div>
+            </td>
+            <td th:text="${o.price}"></td>
+        </tr>
+    </table>
+    <br>
+    <a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
+</div>
+
 </body>
 </html>

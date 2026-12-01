@@ -6,6 +6,7 @@ import com.epam.rd.autocode.spring.project.dto.BookDTO;
 import com.epam.rd.autocode.spring.project.dto.OrderDTO;
 import com.epam.rd.autocode.spring.project.exception.InsufficientFundsException;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.BookService;
 import com.epam.rd.autocode.spring.project.service.OrderService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
@@ -42,6 +43,7 @@ class CartControllerTest {
     @MockBean BookService bookService;
     @MockBean OrderService orderService;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     private BookDTO book() {
         BookDTO b = new BookDTO();

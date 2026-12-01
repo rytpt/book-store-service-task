@@ -2,6 +2,7 @@ package com.epam.rd.autocode.spring.project.controller;
 
 
 import com.epam.rd.autocode.spring.project.conf.SecurityConfig;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ class HomeControllerTest {
 
     @Autowired MockMvc mvc;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     @Test
     @WithMockUser

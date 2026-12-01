@@ -3,6 +3,7 @@ package com.epam.rd.autocode.spring.project.controller;
 import com.epam.rd.autocode.spring.project.conf.SecurityConfig;
 import com.epam.rd.autocode.spring.project.dto.ClientDTO;
 import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.ClientService;
 import com.epam.rd.autocode.spring.project.service.EmployeeService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
@@ -38,6 +39,7 @@ class ProfileControllerTest {
     @MockBean ClientService clientService;
     @MockBean EmployeeService employeeService;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     private ClientDTO client() {
         return new ClientDTO("c@c.com", "HASH", "Client", new BigDecimal("50.00"));
@@ -153,5 +155,12 @@ class ProfileControllerTest {
                 .andExpect(status().isForbidden());
 
         verify(clientService, never()).deleteClientByEmail(any());
+    }
+
+    @Test
+    @WithMockUser(username = "c@c.com", roles = "CUSTOMER")
+    void deleteAccount_expiresJwtCookie() throws Exception {
+        mvc.perform(post("/profile/delete").with(csrf()))
+                .andExpect(cookie().maxAge(JwtService.COOKIE_NAME, 0));
     }
 }

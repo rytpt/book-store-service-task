@@ -1,36 +1,47 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="#{pending.title}">Pending orders</title></head>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{pending.title}">Pending orders</title>
+    <th:block th:replace="~{fragments :: styles}"></th:block>
+</head>
 <body>
-<div th:replace="~{fragments :: lang}"></div>
-<h1 th:text="#{pending.title}">Orders waiting for confirmation</h1>
 
-<p th:if="${#lists.isEmpty(views)}" th:text="#{pending.empty}">No pending orders.</p>
+<div class="topbar">
+    <div th:replace="~{fragments :: lang}"></div>
+    <h1 th:text="#{pending.title}">Orders waiting for confirmation</h1>
+</div>
 
-<table border="1" cellpadding="6" th:unless="${#lists.isEmpty(views)}">
-    <tr>
-        <th th:text="#{pending.id}">ID</th>
-        <th th:text="#{orders.date}">Date</th>
-        <th th:text="#{orders.client}">Client</th>
-        <th th:text="#{orders.books}">Books</th>
-        <th th:text="#{orders.total}">Total</th>
-        <th th:text="#{common.confirm}">Confirm</th>
-    </tr>
-    <tr th:each="v : ${views}">
-        <td th:text="${v.id}"></td>
-        <td th:text="${#temporals.format(v.order.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
-        <td th:text="${v.order.clientEmail}"></td>
-        <td>
-            <div th:each="b : ${v.order.bookItems}" th:text="${b.bookName} + ' × ' + ${b.quantity}"></div>
-        </td>
-        <td th:text="${v.order.price}"></td>
-        <td>
-            <form th:action="@{/orders/{id}/confirm(id=${v.id})}" method="post">
-                <button type="submit" th:text="#{common.confirm}">Confirm</button>
-            </form>
-        </td>
-    </tr>
-</table>
-<a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
+<div class="content">
+    <p th:if="${#lists.isEmpty(views)}" th:text="#{pending.empty}">No pending orders.</p>
+
+    <table th:unless="${#lists.isEmpty(views)}">
+        <tr>
+            <th th:text="#{pending.id}">ID</th>
+            <th th:text="#{orders.date}">Date</th>
+            <th th:text="#{orders.client}">Client</th>
+            <th th:text="#{orders.books}">Books</th>
+            <th th:text="#{orders.total}">Total</th>
+            <th th:text="#{common.confirm}">Confirm</th>
+        </tr>
+        <tr th:each="v : ${views}">
+            <td th:text="${v.id}"></td>
+            <td th:text="${#temporals.format(v.order.orderDate, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${v.order.clientEmail}"></td>
+            <td>
+                <div th:each="b : ${v.order.bookItems}" th:text="${b.bookName} + ' × ' + ${b.quantity}"></div>
+            </td>
+            <td th:text="${v.order.price}"></td>
+            <td>
+                <form th:action="@{/orders/{id}/confirm(id=${v.id})}" method="post">
+                    <button type="submit" th:text="#{common.confirm}">Confirm</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <a th:href="@{/books}" th:text="#{nav.backToBooks}">← Back</a>
+</div>
+
 </body>
 </html>

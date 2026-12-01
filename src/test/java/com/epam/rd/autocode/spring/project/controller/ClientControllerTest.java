@@ -3,6 +3,7 @@ package com.epam.rd.autocode.spring.project.controller;
 import com.epam.rd.autocode.spring.project.conf.SecurityConfig;
 import com.epam.rd.autocode.spring.project.dto.ClientDTO;
 import com.epam.rd.autocode.spring.project.exception.AlreadyExistException;
+import com.epam.rd.autocode.spring.project.security.JwtService;
 import com.epam.rd.autocode.spring.project.service.ClientService;
 import com.epam.rd.autocode.spring.project.service.impl.CustomUserDetailsService;
 import org.junit.jupiter.api.Test;
@@ -37,6 +38,7 @@ class ClientControllerTest {
     @Autowired MockMvc mvc;
     @MockBean ClientService clientService;
     @MockBean CustomUserDetailsService userDetailsService;
+    @MockBean JwtService jwtService;
 
     private ClientDTO client() {
         return new ClientDTO("a@a.com", "HASH", "Test", new BigDecimal("10.00"));
